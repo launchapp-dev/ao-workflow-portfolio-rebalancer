@@ -1,0 +1,95 @@
+{
+  "account_id": "ACC-001",
+  "account_name": "Main Investment Account",
+  "account_type": "taxable",
+  "holdings": [
+    {
+      "ticker": "VTI",
+      "name": "Vanguard Total Stock Market ETF",
+      "asset_class": "equities",
+      "sector": "broad-market",
+      "shares": 450,
+      "cost_basis_per_share": 198.50
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc.",
+      "asset_class": "equities",
+      "sector": "technology",
+      "shares": 120,
+      "cost_basis_per_share": 155.00
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corporation",
+      "asset_class": "equities",
+      "sector": "technology",
+      "shares": 80,
+      "cost_basis_per_share": 280.00
+    },
+    {
+      "ticker": "JPM",
+      "name": "JPMorgan Chase & Co.",
+      "asset_class": "equities",
+      "sector": "financials",
+      "shares": 95,
+      "cost_basis_per_share": 148.00
+    },
+    {
+      "ticker": "JNJ",
+      "name": "Johnson & Johnson",
+      "asset_class": "equities",
+      "sector": "healthcare",
+      "shares": 60,
+      "cost_basis_per_share": 168.00
+    },
+    {
+      "ticker": "AGG",
+      "name": "iShares Core U.S. Aggregate Bond ETF",
+      "asset_class": "fixed-income",
+      "sector": "investment-grade",
+      "shares": 600,
+      "cost_basis_per_share": 98.20
+    },
+    {
+      "ticker": "LQD",
+      "name": "iShares iBoxx IG Corporate Bond ETF",
+      "asset_class": "fixed-income",
+      "sector": "corporate",
+      "shares": 200,
+      "cost_basis_per_share": 108.50
+    },
+    {
+      "ticker": "TIP",
+      "name": "iShares TIPS Bond ETF",
+      "asset_class": "fixed-income",
+      "sector": "inflation-protected",
+      "shares": 150,
+      "cost_basis_per_share": 105.80
+    },
+    {
+      "ticker": "VNQ",
+      "name": "Vanguard Real Estate ETF",
+      "asset_class": "alternatives",
+      "sector": "real-estate",
+      "shares": 180,
+      "cost_basis_per_share": 82.00
+    },
+    {
+      "ticker": "GLD",
+      "name": "SPDR Gold Shares",
+      "asset_class": "alternatives",
+      "sector": "commodities",
+      "shares": 55,
+      "cost_basis_per_share": 178.00
+    },
+    {
+      "ticker": "CASH",
+      "name": "Money Market / Cash",
+      "asset_class": "cash",
+      "sector": "cash",
+      "shares": 1,
+      "cost_basis_per_share": 52800.00
+    }
+  ]
+}

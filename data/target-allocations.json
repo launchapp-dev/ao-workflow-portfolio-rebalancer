@@ -1,0 +1,28 @@
+{
+  "model_name": "Balanced Growth 60/30/5/5",
+  "description": "60% equities, 30% fixed income, 5% alternatives, 5% cash",
+  "allocations": {
+    "equities": 0.60,
+    "fixed-income": 0.30,
+    "alternatives": 0.05,
+    "cash": 0.05
+  },
+  "sub_allocations": {
+    "equities": {
+      "broad-market": 0.35,
+      "technology": 0.12,
+      "financials": 0.07,
+      "healthcare": 0.06
+    },
+    "fixed-income": {
+      "investment-grade": 0.18,
+      "corporate": 0.07,
+      "inflation-protected": 0.05
+    },
+    "alternatives": {
+      "real-estate": 0.03,
+      "commodities": 0.02
+    }
+  },
+  "last_updated": "2026-01-01"
+}

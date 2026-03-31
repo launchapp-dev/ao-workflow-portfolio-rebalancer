@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-03-31T16:00:00Z",
+  "source": "sample-data",
+  "securities": [
+    {"ticker": "VTI",  "price": 228.45, "name": "Vanguard Total Stock Market ETF"},
+    {"ticker": "AAPL", "price": 187.32, "name": "Apple Inc."},
+    {"ticker": "MSFT", "price": 415.80, "name": "Microsoft Corporation"},
+    {"ticker": "JPM",  "price": 198.55, "name": "JPMorgan Chase & Co."},
+    {"ticker": "JNJ",  "price": 155.20, "name": "Johnson & Johnson"},
+    {"ticker": "AGG",  "price": 96.85,  "name": "iShares Core U.S. Aggregate Bond ETF"},
+    {"ticker": "LQD",  "price": 106.40, "name": "iShares iBoxx IG Corporate Bond ETF"},
+    {"ticker": "TIP",  "price": 108.90, "name": "iShares TIPS Bond ETF"},
+    {"ticker": "VNQ",  "price": 88.75,  "name": "Vanguard Real Estate ETF"},
+    {"ticker": "GLD",  "price": 215.60, "name": "SPDR Gold Shares"},
+    {"ticker": "CASH", "price": 1.00,   "name": "Money Market / Cash"}
+  ]
+}

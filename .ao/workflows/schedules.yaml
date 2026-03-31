@@ -1,0 +1,15 @@
+schedules:
+  - id: daily-drift
+    cron: "0 6 * * *"
+    workflow_ref: daily-drift-monitor
+    enabled: true
+
+  - id: monthly-rebalance
+    cron: "0 7 1 * *"
+    workflow_ref: rebalance-portfolio
+    enabled: true
+
+  - id: quarterly-attribution
+    cron: "0 8 1 1,4,7,10 *"
+    workflow_ref: quarterly-attribution
+    enabled: true

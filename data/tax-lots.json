@@ -1,0 +1,111 @@
+{
+  "account_id": "ACC-001",
+  "last_updated": "2026-03-31",
+  "lots": [
+    {
+      "lot_id": "LOT-001",
+      "ticker": "VTI",
+      "shares": 250,
+      "cost_basis_per_share": 185.00,
+      "acquisition_date": "2023-06-15",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-002",
+      "ticker": "VTI",
+      "shares": 200,
+      "cost_basis_per_share": 215.80,
+      "acquisition_date": "2025-11-01",
+      "gain_type": "SHORT"
+    },
+    {
+      "lot_id": "LOT-003",
+      "ticker": "AAPL",
+      "shares": 80,
+      "cost_basis_per_share": 142.00,
+      "acquisition_date": "2022-03-10",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-004",
+      "ticker": "AAPL",
+      "shares": 40,
+      "cost_basis_per_share": 191.50,
+      "acquisition_date": "2026-01-15",
+      "gain_type": "SHORT"
+    },
+    {
+      "lot_id": "LOT-005",
+      "ticker": "MSFT",
+      "shares": 80,
+      "cost_basis_per_share": 280.00,
+      "acquisition_date": "2024-02-20",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-006",
+      "ticker": "JPM",
+      "shares": 95,
+      "cost_basis_per_share": 148.00,
+      "acquisition_date": "2023-09-05",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-007",
+      "ticker": "JNJ",
+      "shares": 60,
+      "cost_basis_per_share": 168.00,
+      "acquisition_date": "2023-04-22",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-008",
+      "ticker": "AGG",
+      "shares": 400,
+      "cost_basis_per_share": 100.50,
+      "acquisition_date": "2022-08-01",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-009",
+      "ticker": "AGG",
+      "shares": 200,
+      "cost_basis_per_share": 94.20,
+      "acquisition_date": "2025-10-15",
+      "gain_type": "SHORT"
+    },
+    {
+      "lot_id": "LOT-010",
+      "ticker": "LQD",
+      "shares": 200,
+      "cost_basis_per_share": 108.50,
+      "acquisition_date": "2023-12-01",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-011",
+      "ticker": "TIP",
+      "shares": 150,
+      "cost_basis_per_share": 105.80,
+      "acquisition_date": "2024-03-15",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-012",
+      "ticker": "VNQ",
+      "shares": 180,
+      "cost_basis_per_share": 82.00,
+      "acquisition_date": "2023-07-30",
+      "gain_type": "LONG"
+    },
+    {
+      "lot_id": "LOT-013",
+      "ticker": "GLD",
+      "shares": 55,
+      "cost_basis_per_share": 178.00,
+      "acquisition_date": "2022-11-10",
+      "gain_type": "LONG"
+    }
+  ],
+  "recent_sales": []
+}

@@ -1,0 +1,1 @@
+order_id,account,side,ticker,quantity,limit_price,notional,tax_lot_id,estimated_gain_loss,gain_type,order_type,time_in_force,status

@@ -1,0 +1,57 @@
+default_workflow_ref: rebalance-portfolio
+
+workflows:
+  # ─── Default: Full Rebalancing Cycle ──────────────────────────────────────
+  - id: rebalance-portfolio
+    name: "Portfolio Rebalancing"
+    description: "Full rebalancing cycle: load positions, calculate drift, generate tax-optimized trades, run compliance checks (with rework loop), produce execution-ready blotter"
+    phases:
+      - load-positions
+      - calculate-drift
+      - generate-trades
+      - check-compliance:
+          on_verdict:
+            restricted:
+              target: revise-trades
+            blocked:
+              target: generate-compliance-report
+          max_rework_attempts: 3
+      - revise-trades:
+          on_verdict:
+            pass:
+              target: check-compliance
+      - produce-blotter
+      - generate-rebalance-report
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  # ─── Daily Drift Monitor ──────────────────────────────────────────────────
+  - id: daily-drift-monitor
+    name: "Daily Drift Monitor"
+    description: "Daily health check: load positions, compute drift from target allocations, decide if rebalancing is needed, generate drift report"
+    phases:
+      - load-positions
+      - calculate-drift
+      - check-drift-status:
+          on_verdict:
+            within-band:
+              target: generate-drift-report
+            approaching-threshold:
+              target: generate-drift-report
+            rebalance-required:
+              target: generate-drift-report
+      - generate-drift-report
+
+  # ─── Quarterly Attribution ────────────────────────────────────────────────
+  - id: quarterly-attribution
+    name: "Quarterly Performance Attribution"
+    description: "Quarterly performance attribution using Brinson-Hood-Beebower model: compute time-weighted returns by asset class and decompose active return into allocation, selection, and interaction effects"
+    phases:
+      - load-positions
+      - calculate-returns
+      - generate-attribution

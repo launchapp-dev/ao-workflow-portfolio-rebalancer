@@ -1,0 +1,30 @@
+{
+  "description": "Securities restricted from trading for compliance, legal, or ethical reasons",
+  "last_updated": "2026-03-31",
+  "restricted": [
+    {
+      "ticker": "XOM",
+      "reason": "ESG_EXCLUSION",
+      "description": "Excluded per client ESG policy — fossil fuel producer",
+      "expiry": null
+    },
+    {
+      "ticker": "BA",
+      "reason": "LEGAL_HOLD",
+      "description": "Material non-public information — pending legal review",
+      "expiry": "2026-06-30"
+    },
+    {
+      "ticker": "RIVN",
+      "reason": "SPECULATIVE_GRADE",
+      "description": "Below minimum credit/quality threshold for this account type",
+      "expiry": null
+    },
+    {
+      "ticker": "GME",
+      "reason": "SPECULATIVE_GRADE",
+      "description": "Highly speculative, does not meet investment policy criteria",
+      "expiry": null
+    }
+  ]
+}

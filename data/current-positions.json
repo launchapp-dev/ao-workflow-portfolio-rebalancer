@@ -1,0 +1,150 @@
+{
+  "as_of": "2026-03-31T15:04:54.481975+00:00",
+  "total_value": 310278.15,
+  "asset_class_values": {
+    "equities": 186719.15,
+    "fixed-income": 95725.0,
+    "alternatives": 27833.0,
+    "cash": 1.0
+  },
+  "asset_class_weights": {
+    "equities": 0.60178,
+    "fixed-income": 0.308514,
+    "alternatives": 0.089703,
+    "cash": 3e-06
+  },
+  "positions": [
+    {
+      "account_id": "ACC-001",
+      "ticker": "VTI",
+      "asset_class": "equities",
+      "sector": "broad-market",
+      "shares": 450,
+      "current_price": 228.45,
+      "market_value": 102802.5,
+      "cost_basis_per_share": 198.5,
+      "cost_basis_total": 89325.0,
+      "unrealized_gain_loss": 13477.5
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "AAPL",
+      "asset_class": "equities",
+      "sector": "technology",
+      "shares": 120,
+      "current_price": 187.32,
+      "market_value": 22478.4,
+      "cost_basis_per_share": 155.0,
+      "cost_basis_total": 18600.0,
+      "unrealized_gain_loss": 3878.4
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "MSFT",
+      "asset_class": "equities",
+      "sector": "technology",
+      "shares": 80,
+      "current_price": 415.8,
+      "market_value": 33264.0,
+      "cost_basis_per_share": 280.0,
+      "cost_basis_total": 22400.0,
+      "unrealized_gain_loss": 10864.0
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "JPM",
+      "asset_class": "equities",
+      "sector": "financials",
+      "shares": 95,
+      "current_price": 198.55,
+      "market_value": 18862.25,
+      "cost_basis_per_share": 148.0,
+      "cost_basis_total": 14060.0,
+      "unrealized_gain_loss": 4802.25
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "JNJ",
+      "asset_class": "equities",
+      "sector": "healthcare",
+      "shares": 60,
+      "current_price": 155.2,
+      "market_value": 9312.0,
+      "cost_basis_per_share": 168.0,
+      "cost_basis_total": 10080.0,
+      "unrealized_gain_loss": -768.0
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "AGG",
+      "asset_class": "fixed-income",
+      "sector": "investment-grade",
+      "shares": 600,
+      "current_price": 96.85,
+      "market_value": 58110.0,
+      "cost_basis_per_share": 98.2,
+      "cost_basis_total": 58920.0,
+      "unrealized_gain_loss": -810.0
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "LQD",
+      "asset_class": "fixed-income",
+      "sector": "corporate",
+      "shares": 200,
+      "current_price": 106.4,
+      "market_value": 21280.0,
+      "cost_basis_per_share": 108.5,
+      "cost_basis_total": 21700.0,
+      "unrealized_gain_loss": -420.0
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "TIP",
+      "asset_class": "fixed-income",
+      "sector": "inflation-protected",
+      "shares": 150,
+      "current_price": 108.9,
+      "market_value": 16335.0,
+      "cost_basis_per_share": 105.8,
+      "cost_basis_total": 15870.0,
+      "unrealized_gain_loss": 465.0
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "VNQ",
+      "asset_class": "alternatives",
+      "sector": "real-estate",
+      "shares": 180,
+      "current_price": 88.75,
+      "market_value": 15975.0,
+      "cost_basis_per_share": 82.0,
+      "cost_basis_total": 14760.0,
+      "unrealized_gain_loss": 1215.0
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "GLD",
+      "asset_class": "alternatives",
+      "sector": "commodities",
+      "shares": 55,
+      "current_price": 215.6,
+      "market_value": 11858.0,
+      "cost_basis_per_share": 178.0,
+      "cost_basis_total": 9790.0,
+      "unrealized_gain_loss": 2068.0
+    },
+    {
+      "account_id": "ACC-001",
+      "ticker": "CASH",
+      "asset_class": "cash",
+      "sector": "cash",
+      "shares": 1,
+      "current_price": 1.0,
+      "market_value": 1.0,
+      "cost_basis_per_share": 52800.0,
+      "cost_basis_total": 52800.0,
+      "unrealized_gain_loss": -52799.0
+    }
+  ]
+}

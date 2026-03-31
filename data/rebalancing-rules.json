@@ -1,0 +1,26 @@
+{
+  "description": "Rules governing when and how to rebalance the portfolio",
+  "drift_threshold_pct": 0.02,
+  "approaching_threshold_fraction": 0.50,
+  "minimum_trade_notional": 1000,
+  "wash_sale_window_days": 30,
+  "tax_optimization": {
+    "prefer_losses": true,
+    "prefer_long_term_over_short_term": true,
+    "avoid_wash_sales": true,
+    "slippage_estimate_pct": 0.001
+  },
+  "calendar_rules": {
+    "daily_drift_check": true,
+    "monthly_full_rebalance": true,
+    "quarterly_attribution": true,
+    "avoid_rebalance_in_december": false,
+    "avoid_rebalance_near_dividends": true
+  },
+  "trade_sizing": {
+    "round_to_whole_shares": true,
+    "minimum_shares": 1,
+    "max_single_trade_pct_of_adv": 0.05,
+    "description": "Do not exceed 5% of the security's average daily volume in a single trade"
+  }
+}

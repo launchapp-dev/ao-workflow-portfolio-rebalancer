@@ -1,0 +1,32 @@
+{
+  "description": "Maximum concentration limits per issuer, sector, and asset class",
+  "last_updated": "2026-03-31",
+  "issuer_limits": {
+    "max_weight": 0.05,
+    "description": "No single issuer may exceed 5% of total portfolio value"
+  },
+  "sector_limits": {
+    "max_weight": 0.25,
+    "description": "No single GICS sector may exceed 25% of total portfolio value",
+    "sectors": {
+      "technology": 0.20,
+      "financials": 0.20,
+      "healthcare": 0.15,
+      "real-estate": 0.10,
+      "commodities": 0.08,
+      "energy": 0.08
+    }
+  },
+  "asset_class_limits": {
+    "max_drift": 0.05,
+    "description": "Asset class weight must stay within ±5% of target allocation",
+    "hard_floor": {
+      "cash": 0.02,
+      "description": "Cash position must not fall below 2% of portfolio"
+    }
+  },
+  "country_limits": {
+    "max_single_country_ex_us": 0.15,
+    "description": "No single non-US country may exceed 15% of equity allocation"
+  }
+}

@@ -1,0 +1,370 @@
+phases:
+  # ─── Shared / Utility Phases ──────────────────────────────────────────────
+
+  load-positions:
+    mode: command
+    command:
+      program: python3
+      args: ["-u", "scripts/load-positions.py"]
+      cwd_mode: project_root
+      timeout_secs: 60
+
+  calculate-returns:
+    mode: command
+    command:
+      program: python3
+      args: ["-u", "scripts/calculate-returns.py"]
+      cwd_mode: project_root
+      timeout_secs: 120
+
+  # ─── Drift Monitoring Phases ───────────────────────────────────────────────
+
+  calculate-drift:
+    mode: agent
+    agent: drift-monitor
+    directive: |
+      Read data/current-positions.json and data/target-allocations.json.
+      Calculate the current portfolio weights for each asset class (equities, fixed-income,
+      alternatives, cash) and compare against targets.
+
+      For each asset class compute:
+        - current_weight: sum of position market values / total portfolio value
+        - target_weight: from target-allocations.json
+        - drift: current_weight - target_weight (positive = overweight)
+        - drift_pct: drift / target_weight * 100 (relative drift)
+        - tolerance: from rebalancing-rules.json (drift_threshold_pct)
+        - status: "within-band" | "approaching" | "breach"
+
+      Write the full analysis to data/drift-analysis.json:
+      {
+        "as_of": "<ISO date>",
+        "total_value": <number>,
+        "asset_classes": [
+          {
+            "name": "<class>",
+            "current_weight": <number>,
+            "target_weight": <number>,
+            "drift": <number>,
+            "drift_pct": <number>,
+            "tolerance": <number>,
+            "status": "<within-band|approaching|breach>",
+            "direction": "<overweight|underweight>"
+          }
+        ],
+        "worst_drift": <number>,
+        "rebalance_required": <boolean>
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  check-drift-status:
+    mode: agent
+    agent: drift-monitor
+    directive: |
+      Read data/drift-analysis.json and determine the overall portfolio drift status.
+
+      Apply these rules:
+      1. If ALL asset classes have status "within-band" → verdict: within-band
+      2. If ANY asset class has status "approaching" but NONE have "breach" → verdict: approaching-threshold
+      3. If ANY asset class has status "breach" → verdict: rebalance-required
+
+      Return your verdict and reasoning.
+    decision_contract:
+      required_fields: [verdict, reasoning]
+      verdicts:
+        - within-band
+        - approaching-threshold
+        - rebalance-required
+
+  generate-drift-report:
+    mode: agent
+    agent: drift-monitor
+    directive: |
+      Read data/drift-analysis.json and produce a comprehensive drift report.
+
+      Write to reports/drift-report-<YYYY-MM-DD>.md (use today's date):
+
+      # Portfolio Drift Report — <date>
+
+      ## Summary
+      <One paragraph describing overall portfolio health and key findings>
+
+      ## Allocation Status
+
+      | Asset Class | Target | Current | Drift | Status |
+      |---|---|---|---|---|
+      <row per asset class>
+
+      ## Action Required
+      <If within-band: "No action required. Portfolio is within target allocations.">
+      <If approaching: list asset classes approaching threshold with specific values>
+      <If rebalance-required: list breaching asset classes and estimated trades needed>
+
+      ## Next Monitoring
+      <When next check is scheduled, what to watch for>
+
+      Be concise and actionable. Highlight any urgency.
+    capabilities:
+      mutates_state: false
+      writes_files: true
+
+  # ─── Rebalancing Phases ───────────────────────────────────────────────────
+
+  generate-trades:
+    mode: agent
+    agent: trade-generator
+    directive: |
+      Using the drift analysis in data/drift-analysis.json, generate a complete set of
+      rebalancing trades that restore the portfolio to target allocations.
+
+      Steps:
+      1. Determine buy/sell notional amounts by asset class (drift × total_value)
+      2. Select specific securities to trade within each asset class
+      3. For sells: choose tax lots from data/tax-lots.json using tax optimization rules
+         (prefer losses, then long-term gains, avoid wash sales)
+      4. For buys: choose underweight holdings within asset class, or use cash for new purchases
+      5. Calculate share quantities at current market prices from data/market-data.json
+      6. Ensure minimum trade sizes are met per data/rebalancing-rules.json
+
+      Write output to:
+      - data/trade-orders.json (machine-readable order list)
+      - reports/trade-summary-<date>.md (human-readable summary)
+
+      The trade-orders.json must have this structure:
+      {
+        "generated_at": "<ISO datetime>",
+        "account": "<account_id>",
+        "orders": [
+          {
+            "order_id": "ORD-<NNN>",
+            "side": "BUY|SELL",
+            "ticker": "<ticker>",
+            "quantity": <integer>,
+            "estimated_price": <number>,
+            "notional": <number>,
+            "tax_lot_id": "<lot_id or null>",
+            "estimated_gain_loss": <number or null>,
+            "gain_type": "SHORT|LONG|NONE"
+          }
+        ],
+        "total_buy_notional": <number>,
+        "total_sell_notional": <number>,
+        "estimated_net_tax_impact": <number>
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  check-compliance:
+    mode: agent
+    agent: compliance-checker
+    directive: |
+      Run the full compliance check suite on data/trade-orders.json.
+
+      Load these reference files:
+      - data/restricted-securities.json
+      - data/concentration-limits.json
+      - data/current-positions.json (to compute post-trade concentrations)
+      - data/tax-lots.json (for wash-sale lookups)
+      - data/rebalancing-rules.json (minimum trade sizes)
+
+      Run checks in order:
+      1. Restricted securities (hard block per ticker)
+      2. Post-trade concentration limits (compute what weights would be after trades)
+      3. Wash-sale 30-day check
+      4. Minimum trade size
+
+      For each check, record: check_name, result (PASS/FAIL), details
+
+      Write data/compliance-violations.json if any failures:
+      {
+        "checked_at": "<ISO datetime>",
+        "violations": [
+          {
+            "check": "<check_name>",
+            "order_id": "<affected order>",
+            "ticker": "<ticker>",
+            "severity": "HARD|SOFT",
+            "description": "<what the violation is>",
+            "suggested_fix": "<how to resolve>"
+          }
+        ]
+      }
+
+      If all checks pass, write data/compliance-certificate.json:
+      {
+        "certified_at": "<ISO datetime>",
+        "certified_by": "compliance-checker",
+        "trade_count": <number>,
+        "checks_passed": ["restricted-securities", "concentration-limits", "wash-sale", "minimum-size"],
+        "verdict": "approved"
+      }
+
+      Return verdict: approved | restricted | blocked
+    decision_contract:
+      required_fields: [verdict, reasoning]
+      verdicts:
+        - approved
+        - restricted
+        - blocked
+
+  revise-trades:
+    mode: agent
+    agent: trade-generator
+    directive: |
+      The compliance checker found violations that require trade revisions.
+      Read data/compliance-violations.json to understand what needs to change.
+
+      For each violation:
+      - If restricted security: remove that order entirely, find an alternative
+        security in the same asset class to achieve the same allocation target
+      - If concentration limit: reduce the order size to stay within limits
+      - If wash-sale: defer the sell (flag it with "deferred_wash_sale": true) or
+        choose a different tax lot that doesn't trigger wash-sale
+      - If minimum size: either increase to meet minimum or remove the order
+
+      After revising:
+      - Update data/trade-orders.json with the corrected orders
+      - Update reports/trade-summary-<date>.md noting what was changed and why
+      - Ensure all original allocation targets are still being addressed
+        (even if imperfectly — document any residual drift)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  produce-blotter:
+    mode: agent
+    agent: trade-executor
+    directive: |
+      Generate execution-ready trade documents from the validated trade orders.
+
+      Read:
+      - data/trade-orders.json (the approved trade list)
+      - data/compliance-certificate.json (proof of approval)
+
+      Produce all three output formats:
+      1. CSV blotter at reports/trade-blotter-<date>.csv
+      2. FIX-format order file at reports/fix-orders-<date>.txt
+      3. Execution summary at reports/execution-ready-<date>.md
+
+      For the execution summary, include:
+      - Total number of orders and total notional
+      - Breakdown by buy vs sell
+      - Estimated tax impact (from trade-orders.json estimated_gain_loss sum)
+      - Post-trade allocation table (compute expected weights after execution)
+      - Compliance certificate reference (certified_at timestamp)
+      - Clear statement: "READY FOR SUBMISSION" if all outputs are complete
+
+      Date in all filenames should be today's date in YYYY-MM-DD format.
+    capabilities:
+      mutates_state: false
+      writes_files: true
+
+  generate-compliance-report:
+    mode: agent
+    agent: compliance-checker
+    directive: |
+      A hard compliance block was encountered. Generate a full block report.
+
+      Read data/compliance-violations.json for the violation details.
+      Write a comprehensive report to reports/compliance-block-<date>.md:
+
+      # COMPLIANCE BLOCK — Portfolio Rebalancing Halted
+
+      ## Date: <date>
+      ## Status: BLOCKED — Do Not Execute
+
+      ## Violations Found
+      <For each hard violation: describe what rule was violated, which securities are affected,
+      what regulatory requirement applies, and the severity>
+
+      ## Impact Assessment
+      <What rebalancing cannot happen as a result, and what the consequence is for drift>
+
+      ## Required Actions
+      <Step-by-step actions the portfolio manager must take before rebalancing can proceed>
+
+      ## Escalation
+      <Who should be notified: compliance team, portfolio manager, etc.>
+
+      Also write a JSON summary to data/compliance-block.json.
+    capabilities:
+      mutates_state: false
+      writes_files: true
+
+  generate-rebalance-report:
+    mode: agent
+    agent: drift-monitor
+    directive: |
+      Generate a final post-rebalancing summary report.
+
+      Read:
+      - data/trade-orders.json (trades that were executed/prepared)
+      - data/drift-analysis.json (pre-trade drift state)
+      - data/compliance-certificate.json (compliance sign-off)
+      - reports/execution-ready-<date>.md (execution summary)
+
+      Write to reports/rebalance-complete-<date>.md:
+
+      # Rebalancing Complete — <date>
+
+      ## Pre-Trade State
+      <Summary of drift that triggered rebalancing>
+
+      ## Trades Generated
+      <Summary: N orders, $X buy, $Y sell, net tax impact $Z>
+
+      ## Post-Trade Expected Allocation
+      <Table comparing expected post-trade weights to targets>
+
+      ## Compliance Sign-Off
+      Certified at: <timestamp from compliance-certificate>
+
+      ## Next Rebalancing
+      <Based on rebalancing-rules.json, when is the next scheduled check>
+    capabilities:
+      mutates_state: false
+      writes_files: true
+
+  # ─── Attribution Phases ───────────────────────────────────────────────────
+
+  generate-attribution:
+    mode: agent
+    agent: attribution-analyst
+    directive: |
+      Read data/quarterly-returns.json (generated by calculate-returns.py) and produce
+      a full quarterly performance attribution report using the Brinson-Hood-Beebower model.
+
+      The quarterly-returns.json structure:
+      {
+        "quarter": "Q1 2026",
+        "asset_classes": [
+          {
+            "name": "<class>",
+            "portfolio_weight": <number>,
+            "benchmark_weight": <number>,
+            "portfolio_return": <number>,
+            "benchmark_return": <number>
+          }
+        ],
+        "portfolio_total_return": <number>,
+        "benchmark_total_return": <number>
+      }
+
+      Calculate for each asset class:
+      - allocation_effect = (w_p - w_b) × (r_b - r_B)  [r_B = total benchmark return]
+      - selection_effect = w_b × (r_p - r_b)
+      - interaction_effect = (w_p - w_b) × (r_p - r_b)
+      - total_active = allocation + selection + interaction
+
+      Sum across all asset classes should equal total active return.
+
+      Write:
+      - reports/attribution-<quarter>-<year>.md (full institutional-quality narrative report)
+      - data/attribution-results.json (machine-readable results)
+
+      Quarter/year should be derived from the quarterly-returns.json "quarter" field.
+    capabilities:
+      mutates_state: false
+      writes_files: true
